@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Derechos y Obligaciones - Formación Ciudadana 5° Primaria</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f8ff;
+            overflow: hidden;
+        }
+
+        .container {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f0f8ff 0%, #ffffff 100%);
+        }
+
+        .slide-wrapper {
+            width: 95%;
+            max-width: 1000px;
+            height: 95vh;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+            padding: 40px 80px 100px 80px;
+            animation: fadeIn 0.5s ease-in-out;
+            overflow-y: auto;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* NAVEGACIÓN */
+        .nav-arrows {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            pointer-events: none;
+            z-index: 100;
+            padding: 0 15px;
+            top: 0;
+            left: 0;
+        }
+
+        .arrow {
+            font-size: 50px;
+            cursor: pointer;
+            pointer-events: all;
+            user-select: none;
+            transition: all 0.3s ease;
+            opacity: 0.6;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+            background: rgba(255,255,255,0.7);
+            padding: 10px 12px;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .arrow:hover {
+            opacity: 1;
+            transform: scale(1.15);
+            background: rgba(255,255,255,0.95);
+        }
+
+        .arrow:active {
+            transform: scale(0.95);
+        }
+
+        /* CONTADOR DE DIAPOSITIVAS */
+        .slide-counter {
+            position: fixed;
+            bottom: 15px;
+            right: 25px;
+            font-size: 13px;
+            color: #244b5a;
+            font-weight: bold;
+            z-index: 50;
+            background: rgba(255,255,255,0.8);
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid #db6015;
+        }
+
+        /* PORTADA */
+        .slide-cover {
+            background: linear-gradient(135deg, #db6015 0%, #f7be00 100%);
+            color: white;
+            text-align: center;
+            justify-content: center !important;
+        }
+
+        .cover-content h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            font-weight: bold;
+        }
+
+        .cover-content p {
+            font-size: 20px;
+            margin: 8px 0;
+            opacity: 0.95;
+        }
+
+        .cover-emoji {
+            font-size: 100px;
+            margin: 20px 0;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* ESTILOS GENERALES DE DIAPOSITIVAS */
+        .slide-title {
+            font-size: 40px;
+            color: #db6015;
+            margin-bottom: 30px;
+            border-bottom: 4px solid #f7be00;
+            padding-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .slide-content {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #244b5a;
+        }
+
+        /* OBJETIVOS */
+        .objective-item {
+            background: linear-gradient(90deg, #f0f8ff 0%, #ffffff 100%);
+            border-left: 5px solid #db6015;
+            padding: 22px;
+            margin: 18px 0;
+            border-radius: 8px;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        .objective-item::before {
+            content: "✓";
+            color: #f7be00;
+            font-weight: bold;
+            margin-right: 15px;
+            font-size: 24px;
+        }
+
+        /* PREGUNTAS PREVIAS */
+        .question-box {
+            background: #f0f8ff;
+            border: 3px solid #244b5a;
+            padding: 22px;
+            margin: 18px 0;
+            border-radius: 10px;
+            font-size: 17px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .question-box:hover {
+            background: #e6f2ff;
+            transform: translateX(5px);
+            border-color: #db6015;
+        }
+
+        .question-icon {
+            font-size: 32px;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        /* PALABRAS CLAVE */
+        .keyword-card {
+            background: linear-gradient(135deg, #db6015 0%, #993921 100%);
+            color: white;
+            padding: 28px;
+            margin: 18px 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(219, 96, 21, 0.3);
+        }
+
+        .keyword-card h3 {
+            font-size: 24px;
+            margin-bottom: 12px;
+            font-weight: bold;
+        }
+
+        .keyword-card p {
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
+        /* CONTENIDO */
+        .content-block {
+            background: white;
+            padding: 28px;
+            margin: 20px 0;
+            border-left: 5px solid #f7be00;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .content-block h3 {
+            color: #db6015;
+            margin-bottom: 16px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .content-block p {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #244b5a;
+            margin: 12px 0;
+        }
+
+        /* EXPLORACIÓN VISUAL */
+        .exploration-item {
+            background: #f0f8ff;
+            padding: 22px;
+            margin: 18px 0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid #db6015;
+            text-align: center;
+        }
+
+        .exploration-item:hover {
+            background: #e6f2ff;
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(219, 96, 21, 0.2);
+        }
+
+        .exploration-icon {
+            font-size: 60px;
+            margin-bottom: 12px;
+        }
+
+        .exploration-text {
+            font-size: 18px;
+            color: #244b5a;
+            font-weight: bold;
+        }
+
+        .hidden-content {
+            display: none;
+            background: white;
+            padding: 18px;
+            margin-top: 15px;
+            border-radius: 8px;
+            border: 2px solid #f7be00;
+            animation: slideDown 0.3s ease;
+            font-size: 16px;
+            line-height: 1.7;
+            color: #244b5a;
+        }
+
+        .hidden-content.show {
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ACTIVIDADES */
+        .activity-instruction {
+            background: #f7be00;
+            color: #244b5a;
+            padding: 18px;
+            border-radius: 8px;
+            margin-bottom: 22px;
+            font-weight: bold;
+            font-size: 17px;
+            text-align: center;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #244b5a;
+            padding: 18px;
+            margin: 12px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+        }
+
+        .option:hover {
+            background: #f0f8ff;
+            border-color: #db6015;
+            transform: translateX(10px);
+        }
+
+        .option input[type="radio"],
+        .option input[type="checkbox"] {
+            margin-right: 15px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .feedback {
+            padding: 18px;
+            margin: 18px 0;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            display: none;
+            animation: slideDown 0.3s ease;
+            line-height: 1.7;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct {
+            background: #d4edda;
+            color: #155724;
+            border-left: 5px solid #28a745;
+        }
+
+        .feedback.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border-left: 5px solid #dc3545;
+        }
+
+        .feedback.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border-left: 5px solid #17a2b8;
+        }
+
+        .retry-button {
+            background: #db6015;
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            font-size: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .retry-button:hover {
+            background: #b84910;
+            transform: scale(1.05);
+        }
+
+        /* JUEGO DE CLASIFICACIÓN */
+        .game-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin: 25px 0;
+        }
+
+        .category {
+            background: linear-gradient(135deg, #db6015 0%, #f7be00 100%);
+            color: white;
+            padding: 22px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 19px;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .draggable-item {
+            background: white;
+            border: 3px solid #db6015;
+            padding: 16px;
+            margin: 12px 0;
+            border-radius: 8px;
+            cursor: move;
+            transition: all 0.3s ease;
+            color: #244b5a;
+            font-weight: bold;
+            text-align: center;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .draggable-item:hover {
+            background: #f0f8ff;
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(219, 96, 21, 0.3);
+        }
+
+        /* REFLEXIÓN */
+        .reflection-box {
+            background: #f0f8ff;
+            border: 3px dashed #db6015;
+            padding: 28px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 18px;
+            line-height: 1.8;
+            min-height: 160px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* CIERRE */
+        .slide-final {
+            background: linear-gradient(135deg, #244b5a 0%, #db6015 100%);
+            color: white;
+            text-align: center;
+            justify-content: center !important;
+        }
+
+        .final-emoji {
+            font-size: 100px;
+            margin: 25px 0;
+            animation: bounce 2s infinite;
+        }
+
+        .final-message h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .final-message p {
+            font-size: 18px;
+            margin: 12px 0;
+            line-height: 1.7;
+        }
+
+        .achievement-badge {
+            display: inline-block;
+            background: #f7be00;
+            color: #244b5a;
+            padding: 25px 35px;
+            border-radius: 50%;
+            font-size: 15px;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 25px;
+            box-shadow: 0 5px 20px rgba(247, 190, 0, 0.4);
+            animation: pulse 2s infinite;
+            min-width: 100px;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .slide {
+                padding: 35px 60px 100px 60px;
+            }
+
+            .arrow {
+                font-size: 40px;
+                width: 50px;
+                height: 50px;
+                padding: 8px 10px;
+            }
+
+            .slide-title {
+                font-size: 32px;
+            }
+
+            .slide-content {
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .slide {
+                padding: 30px 40px 100px 40px;
+            }
+
+            .slide-title {
+                font-size: 26px;
+            }
+
+            .arrow {
+                font-size: 35px;
+                width: 45px;
+                height: 45px;
+                padding: 6px 8px;
+            }
+
+            .cover-content h1 {
+                font-size: 32px;
+            }
+
+            .cover-emoji {
+                font-size: 80px;
+            }
+
+            .game-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .slide-content {
+                font-size: 15px;
+            }
+
+            .objective-item,
+            .keyword-card,
+            .content-block {
+                font-size: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .slide {
+                padding: 25px 20px 100px 20px;
+            }
+
+            .slide-title {
+                font-size: 20px;
+                margin-bottom: 20px;
+            }
+
+            .arrow {
+                font-size: 30px;
+                width: 40px;
+                height: 40px;
+                padding: 5px 6px;
+            }
+
+            .cover-content h1 {
+                font-size: 24px;
+            }
+
+            .cover-emoji {
+                font-size: 60px;
+                margin: 15px 0;
+            }
+
+            .cover-content p {
+                font-size: 16px;
+            }
+
+            .slide-counter {
+                font-size: 11px;
+                padding: 6px 10px;
+            }
+        }
+
+        /* ANIMACIÓN DE ENTRADA */
+        .slide.active .slide-title {
+            animation: slideInDown 0.5s ease;
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .scrollable-content {
+            width: 100%;
+            overflow-y: auto;
+            padding-right: 15px;
+        }
+
+        .scrollable-content::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        .scrollable-content::-webkit-scrollbar-track {
+            background: #f0f8ff;
+            border-radius: 10px;
+        }
+
+        .scrollable-content::-webkit-scrollbar-thumb {
+            background: #db6015;
+            border-radius: 10px;
+        }
+
+        .scrollable-content::-webkit-scrollbar-thumb:hover {
+            background: #b84910;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="slide-wrapper">
+            <!-- DIAPOSITIVA 1: PORTADA -->
+            <div class="slide slide-cover active">
+                <div class="nav-arrows">
+                    <span class="arrow" onclick="previousSlide()">⬅️</span>
+                    <span class="arrow" onclick="nextSlide()">➡️</span>
+                </div>
+                <div class="cover-content">
+                    <h1>Derechos y Obligaciones</h1>
+                    <div class="cover-emoji">⚖️</div>
+                    <p><strong>Formación Ciudadana</strong></p>
+                    <p>Lección 2 | 5° Primaria</p>
+                    <p style="margin-top: 20px; font-size: 18px;">¡Descubramos juntos nuestros derechos y responsabilidades!</p>
+                </div>
+                <div class="slide-counter">1 / 12</div>
+            </div>
+
+            <!-- DIAPOSITIVA 2: OBJETIVOS -->
+            <div class="slide">
+                <div class="nav-arrows">
+                    <span class="arrow" onclick="previousSlide()">⬅️</span>
+                    <span class="arrow" onclick="nextSlide()">➡️</span>
+                </div>
+                <div class="scrollable-content">
+                    <h2 class="slide-title">Objetivos de hoy</h2>
+                    <div class="slide-content">
+                        <div class="objective-item">Identificar qué son los derechos y obligaciones en nuestra sociedad</div>
+                        <div class="objective-item">Reconocer derechos y obligaciones en nuestra vida cotidiana</div>
+                        <div class="objective-item">Comprender por qué todos tenemos tanto derechos como responsabilidades</div>
+                    </div>
+                </div>
+                <div class="slide-counter">2 / 12</div>
+            </div>
+
+            <!-- DIAPOSITIVA 3: ACTIVACIÓN DE CONOCIMIENTOS -->
+            <div class="slide">
+                <div class="nav-arrows">
+                    <span class="arrow" onclick="previousSlide()">⬅️</span>
+                    <span class="arrow" onclick="nextSlide()">➡️</span>
+                </div>
+                <div class="scrollable-content">
+                    <h2 class="slide-title">¿Qué ya sabes?</h2>
+                    <div class="slide-content">
+                        <p style="margin-bottom: 20px;">Piensa en estas preguntas y reflexiona:</p>
+                        <div class="question-box" onclick="toggleAnswer(this)">
+                            <span class="question-icon">❓</span>
+                            <strong>¿Tenemos derecho a descansar entre clases virtuales?</strong>
+                        </div>
+                        <div class="question-box" onclick="toggleAnswer(this)">
+                            <span class="question-icon">❓</span>
+                            <strong>¿Qué responsabilidades tenemos en una clase en línea?</strong>
+                        </div>
+                        <div class="question-box" onclick="toggleAnswer(this)">
+                            <span class="question-icon">❓</span>
+                            <strong>¿Por qué es importante proteger nuestra privacidad en internet?</strong>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-counter">3 / 12</div>
+            </div>
+
+            <!-- DIAPOSITIVA 4: PALABRAS CLAVE -->
+            <div class="slide">
+                <div class="nav-arrows">
+                    <span class="arrow" onclick="previousSlide()">⬅️</span>
+                    <span class="arrow" onclick="nextSlide()">➡️</span>
+                </div>
+                <div class="scrollable-content">
+                    <h2 class="slide-title">Palabras Clave</h2>
+                    <div class="keyword-card">
+                        <h3>🎯 Derechos</h3>
+                        <p>Son cosas que todos tenemos la facultad de hacer o recibir. Son protegidos por las leyes. Por ejemplo: derecho a la educación, alimentación, salud y protección.</p>
+                    </div>
+                    <div class="keyword-card">
+                        <h3>📋 Obligaciones</h3>
+                        <p>Son responsabilidades que debemos cumplir. Nos ayudan a vivir mejor con otros. Por ejemplo: cumplir las normas, respetar a los demás y cuidar lo que nos rodea.</p>
+                    </div>
+                    <div class="keyword-card">
+                        <h3>⚖️ Equilibrio</h3>
+                        <p>Nuestros derechos y obligaciones están conectados. Mientras disfrutamos de nuestros derechos, también cuidamos que otros disfruten de los suyos.</p>
+                    </div>
+                </div>
+                <div class="slide-counter">4 / 12</div>
+            </div>
+
+            <!-- DIAPOSITIVA 5: CONTENIDO PARTE 1 -->
+            <div class="slide">
+                <div class="nav-arrows">
+                    <span class="arrow" onclick="previousSlide()">⬅️</span>
+                    <span class="arrow" onclick="nextSlide()">➡️</span>
+                </div>
+                <div class="scrollable-content">
+                    <h2 class="slide-title">¿Qué son los Derechos?</h2>
+                    <div class="slide-content">
+                        <div class="content-block">
+                            <h3>Definición</h3>
+                            <p>Los derechos son garantías que protegen a todas las personas. Son reconocidos por las leyes y permiten que cada persona viva con dignidad.</p>
+                        </div>
+                        <div class="content-block">
+                            <h3>Ejemplos de Derechos</h3>
+                            <p>✅ <strong>Derecho a la educación:</strong> Recibir clases de calidad en línea y aprender.</p>
+                            <p>✅ <strong>Derecho a la salud:</strong> Tener pausas activas y cuidar nuestra vista mientras estamos en pantalla.</p>
+                            <p>✅ <strong>Derecho al descanso:</strong> Tener tiempo libre después de las clases para jugar y relajarse.</p>
+                            <p>✅ <strong>Derecho a la privacidad:</strong> Que no se compartan nuestros datos personales en internet.</p>
+                            <p>✅ <strong>Derecho a la seguridad:</strong> Estar protegidos del acoso cibernético y contenido inapropiado.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-counter">5 / 12</div>
+            </div>
+
+            <!-- DIAPOSITIVA 6: CONTENIDO PARTE 2 -->
+            <div class="slide">
+                <div class="nav-arrows">
+                    <span class="arrow" onclick="previousSlide()">⬅️</span>
+                    <span class="arrow" onclick="nextSlide()">➡️</span>
+                </div>
+                <div class="scrollable-content">
+                    <h2 class="slide-title">¿Qué son las Obligaciones?</h2>
+                    <div class="slide-content">
+                        <div class="content-block">
+                            <h3>Definición</h3>
+                            <p>Las obligaciones son responsabilidades que todos debemos cumplir. Nos ayudan a vivir en armonía con otras personas.</p>
+                        </div>
+                        <div class="content-block">
+                            <h3>Ejemplos de Obligaciones</h3>
+                            <p>✔️ <strong>Participar en clase:</strong> Estamos atentos en las videollamadas y levantamos la mano para hablar.</p>
+                            <p>✔️ <strong>Hacer las tareas:</strong> Entregamos nuestros trabajos en los plazos establecidos.</p>
+                            <p>✔️ <strong>Ser respetuoso en línea:</strong> No acosamos a compañeros en chats, respetamos a maestros y compañeros.</p>
+                            <p>✔️ <strong>Cuidar nuestro equipo:</strong> Mantenemos en buen estado nuestra computadora o dispositivo de estudio.</p>
+                            <p>✔️ <strong>Mantener privacidad:</strong> No compartimos información personal de otros en redes sociales.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-counter">6 / 12</div>
+            </div>
+
+            <!-- DIAPOSITIVA 7: EXPLORACIÓN VISUAL -->
+            <div class="slide">
+                <div class="nav-arrows">
+                    <span class="arrow" onclick="previousSlide()">⬅️</span>
+                    <span class="arrow" onclick="nextSlide()">➡️</span>
+                </div>
+                <div class="scrollable-content">
+                    <h2 class="slide-title">Exploremos Situaciones</h2>
+                    <div class="slide-content">
+                        <p style="margin-bottom: 20px;">Haz clic en cada situación para ver más detalles:</p>
+                        
+                        <div class="exploration-item" onclick="toggleExploration(this)">
+                            <div class="exploration-icon">💻</div>
+                            <div class="exploration-text">En clases virtuales</div>
+                            <div class="hidden-content">
+                                <strong>Derechos:</strong> Recibir educación de calidad, tener tiempo para aprender, descansar entre clases<br>
+                                <strong>Obligaciones:</strong> Asistir puntualmente, participar, mantener silencio cuando habla el profesor, no copiar en evaluaciones
+                            </div>
+                        </div>
+
+                        <div class="exploration-item" onclick="toggleExploration(this)">
+                            <div class="exploration-icon">🏠</div>
+                            <div class="exploration-text">En casa (tu espacio de aprendizaje)</div>
+                            <div class="hidden-content">
+                                <strong>Derechos:</strong> Tener un espacio tranquilo para estudiar, descansar, alimentación saludable<br>
+                                <strong>Obligaciones:</strong> Organizar tu espacio de estudio, cumplir horarios, cuidar tu equipo (computadora/tablet), ayudar en tareas del hogar
+                            </div>
+                        </div>
+
+                        <div class="exploration-item" onclick="toggleExploration(this)">
+                            <div class="exploration-icon">🌐</div>
+                            <div class="exploration-text">En espacios virtuales/en línea</div>
+                            <div class="hidden-content">
+                                <strong>Derechos:</strong> Privacidad en línea, protección de datos personales, acceso a internet<br>
+                                <strong>Obligaciones:</strong> No compartir información personal, ser respetuoso en chats, no acosar a otros, proteger la privacidad de compañeros
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-counter">7 / 12</div>
+            </div>
+
+            <!-- DIAPOSITIVA 8: ACTIVIDAD DE COMPRENSIÓN -->
+            <div class="slide">
+                <div class="nav-arrows">
+                    <span class="arrow" onclick="previousSlide()">⬅️</span>
+                    <span class="arrow" onclick="nextSlide()">➡️</span>
+                </div>
+                <div class="scrollable-content">
+                    <h2 class="slide-title">Actividad 1: ¿Derecho u Obligación?</h2>
+                    <div class="activity-instruction">Elige la respuesta correcta</div>
+                    
+                    <p style="font-weight: bold; margin: 20px 0;">¿Cuál es un ejemplo de DERECHO para un estudiante en línea?</p>
+                    <div class="option" onclick="checkAnswer1('a')">
+                        <input type="radio" name="q1" value="a"> Tener acceso a conexión de internet de calidad
+                    </div>
+                    <div class="option" onclick="checkAnswer1('b')">
+                        <input type="radio" name="q1" value="b"> Entregar las tareas en los plazos establecidos
+                    </div>
+                    <div class="option" onclick="checkAnswer1('c')">
+                        <input type="radio" name="q1" value="c"> Asistir a todas las clases sin falta
+                    </div>
+                    <div id="feedback1" class="feedback"></div>
+
+                    <div style="margin-top: 30px;">
+                        <p style="font-weight: bold; margin: 20px 0;">¿Cuál es un ejemplo de OBLIGACIÓN en clases virtuales?</p>
+                        <div class="option" onclick="checkAnswer2('a')">
+                            <input type="radio" name="q2" value="a"> Tomar notas durante la clase
+                        </div>
+                        <div class="option" onclick="checkAnswer2('b')">
+                            <input type="radio" name="q2" value="b"> Ser respetuoso y no acosar a compañeros en el chat
+                        </div>
+                        <div class="option" onclick="checkAnswer2('c')">
+                            <input type="radio" name="q2" value="c"> Recibir ayuda del profesor cuando la necesitas
+                        </div>
+                        <div id="feedback2" class="feedback"></div>
+                    </div>
+                </div>
+                <div class="slide-counter">8 / 12</div>
+            </div>
+
+            <!-- DIAPOSITIVA 9: JUEGO INTERACTIVO -->
+            <div class="slide">
+                <div class="nav-arrows">
+                    <span class="arrow" onclick="previousSlide()">⬅️</span>
+                    <span class="arrow" onclick="nextSlide()">➡️</span>
+                </div>
+                <div class="scrollable-content">
+                    <h2 class="slide-title">Actividad 2: Clasifica</h2>
+                    <div class="activity-instruction">Lee y clasifica en la columna correcta</div>
+                    
+                    <div class="game-grid">
+                        <div style="text-align: center;">
+                            <div class="category">🎯 DERECHOS</div>
+                            <div id="derechos-list" style="color: #244b5a; padding: 10px; min-height: 200px; background: #f0f8ff; border-radius: 8px; border: 2px dashed #db6015;"></div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div class="category">📋 OBLIGACIONES</div>
+                            <div id="obligaciones-list" style="color: #244b5a; padding: 10px; min-height: 200px; background: #f0f8ff; border-radius: 8px; border: 2px dashed #db6015;"></div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 20px; text-align: center;">
+                        <p style="margin-bottom: 10px;"><strong>Elementos para clasificar:</strong></p>
+                        <div class="draggable-item" onclick="classifyItem(this, 'derecho')">Tener tiempo para descansar</div>
+                        <div class="draggable-item" onclick="classifyItem(this, 'obligacion')">Ser puntual en clases virtuales</div>
+                        <div class="draggable-item" onclick="classifyItem(this, 'derecho')">Acceso a internet de calidad</div>
+                        <div class="draggable-item" onclick="classifyItem(this, 'obligacion')">No compartir la contraseña de clase</div>
+                        <div class="draggable-item" onclick="classifyItem(this, 'derecho')">Recibir ayuda del profesor</div>
+                    </div>
+
+                    <div id="feedback-game" class="feedback"></div>
+                    <button class="retry-button" onclick="resetGame()">Reintentar clasificación</button>
+                </div>
+                <div class="slide-counter">9 / 12</div>
+            </div>
+
+            <!-- DIAPOSITIVA 10: APLICACIÓN PRÁCTICA -->
+            <div class="slide">
+                <div class="nav-arrows">
+                    <span class="arrow" onclick="previousSlide()">⬅️</span>
+                    <span class="arrow" onclick="nextSlide()">➡️</span>
+                </div>
+                <div class="scrollable-content">
+                    <h2 class="slide-title">Actividad 3: Situación Real</h2>
+                    <div class="activity-instruction">Analiza y responde</div>
+                    
+                    <div class="content-block">
+                        <h3>📚 La Situación</h3>
+                        <p><em>"En una clase virtual, algunos estudiantes quieren que las videollamadas sean más cortas (30 minutos en lugar de 60) porque dicen que es su derecho a descansar y no cansarse. Sin embargo, si las clases son más cortas, los maestros no podrán enseñar bien todos los temas necesarios."</em></p>
+                    </div>
+
+                    <p style="font-weight: bold; margin: 20px 0;">¿Cuál sería la mejor solución?</p>
+                    <div class="option" onclick="checkPractical('a')">
+                        <input type="radio" name="practical" value="a"> Hacer clases de 30 minutos para que nadie se canse
+                    </div>
+                    <div class="option" onclick="checkPractical('b')">
+                        <input type="radio" name="practical" value="b"> Hacer pausas activas cortas durante la clase para descansar y aprender mejor
+                    </div>
+                    <div class="option" onclick="checkPractical('c')">
+                        <input type="radio" name="practical" value="c"> Hacer clases de 90 minutos sin parar porque deben aprender todo
+                    </div>
+                    <div id="feedback-practical" class="feedback"></div>
+                </div>
+                <div class="slide-counter">10 / 12</div>
+            </div>
+
+            <!-- DIAPOSITIVA 11: REFLEXIÓN Y METACOGNICIÓN -->
+            <div class="slide">
+                <div class="nav-arrows">
+                    <span class="arrow" onclick="previousSlide()">⬅️</span>
+                    <span class="arrow" onclick="nextSlide()">➡️</span>
+                </div>
+                <div class="scrollable-content">
+                    <h2 class="slide-title">Reflexiona</h2>
+                    <div class="slide-content">
+                        <p style="margin-bottom: 20px;">Piensa en tu aprendizaje de hoy:</p>
+                        
+                        <div class="reflection-box">
+                            <p><strong>❓ ¿Qué fue lo más importante que aprendiste hoy?</strong></p>
+                            <p style="margin-top: 15px; font-size: 16px; color: #db6015;">Escribe en tu cuaderno o comenta con un compañero</p>
+                        </div>
+
+                        <div class="reflection-box" style="margin-top: 20px;">
+                            <p><strong>❓ ¿Cómo usarás esto en tu vida?</strong></p>
+                            <p style="margin-top: 15px; font-size: 16px; color: #db6015;">¿Qué derechos proteges? ¿Qué obligaciones cumples?</p>
+                        </div>
+
+                        <div class="reflection-box" style="margin-top: 20px;">
+                            <p><strong>❓ ¿Cómo te sentiste durante esta lección?</strong></p>
+                            <p style="margin-top: 15px; font-size: 16px; color: #db6015;">😊 Muy bien | 🙂 Bien | 🤔 Podría mejorar</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-counter">11 / 12</div>
+            </div>
+
+            <!-- DIAPOSITIVA 12: CIERRE Y RECONOCIMIENTO -->
+            <div class="slide slide-final">
+                <div class="nav-arrows">
+                    <span class="arrow" onclick="previousSlide()">⬅️</span>
+                    <span class="arrow" style="opacity: 0.3; cursor: not-allowed;">➡️</span>
+                </div>
+                <div class="final-message">
+                    <div class="final-emoji">🌟</div>
+                    <h2>¡Excelente trabajo!</h2>
+                    <p>Hoy aprendiste que:</p>
+                    <p style="color: #f7be00;">✓ Todos tenemos <strong>derechos</strong> que nos protegen<br>
+                    ✓ Todos tenemos <strong>obligaciones</strong> que cumplir<br>
+                    ✓ Ambos son <strong>necesarios</strong> para vivir juntos en paz</p>
+                    <p style="margin-top: 30px;">Recuerda: <em>"Con gran poder (derechos) viene gran responsabilidad (obligaciones)"</em></p>
+                    <div class="achievement-badge">
+                        🏆<br>LECCIÓN 2<br>COMPLETADA
+                    </div>
+                </div>
+                <div class="slide-counter">12 / 12</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        let classifiedItems = { derecho: [], obligacion: [] };
+
+        // NAVEGACIÓN
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            if (n >= totalSlides) currentSlide = totalSlides - 1;
+            if (n < 0) currentSlide = 0;
+            slides[currentSlide].classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function nextSlide() {
+            currentSlide++;
+            showSlide(currentSlide);
+        }
+
+        function previousSlide() {
+            currentSlide--;
+            showSlide(currentSlide);
+        }
+
+        // EXPLORACIÓN
+        function toggleExploration(element) {
+            const hiddenContent = element.querySelector('.hidden-content');
+            hiddenContent.classList.toggle('show');
+        }
+
+        function toggleAnswer(element) {
+            element.style.backgroundColor = '#e6f2ff';
+            element.style.transform = 'scale(1.02)';
+        }
+
+        // ACTIVIDAD 1
+        function checkAnswer1(answer) {
+            const feedback = document.getElementById('feedback1');
+            if (answer === 'a') {
+                feedback.className = 'feedback show correct';
+                feedback.innerHTML = '✅ ¡Correcto! Tener acceso a internet es un DERECHO fundamental para estudiantes en línea.';
+            } else {
+                feedback.className = 'feedback show incorrect';
+                feedback.innerHTML = '❌ No es correcto. Entregar tareas y asistir a clases son OBLIGACIONES, no derechos. <button class="retry-button" onclick="document.getElementById(\'feedback1\').innerHTML = \'\'; document.getElementById(\'feedback1\').classList.remove(\'show\');">Intentar de nuevo</button>';
+            }
+        }
+
+        function checkAnswer2(answer) {
+            const feedback = document.getElementById('feedback2');
+            if (answer === 'b') {
+                feedback.className = 'feedback show correct';
+                feedback.innerHTML = '✅ ¡Correcto! Ser respetuoso en línea es una OBLIGACIÓN importante en clases virtuales.';
+            } else {
+                feedback.className = 'feedback show incorrect';
+                feedback.innerHTML = '❌ No es correcto. Tomar notas es opcional y recibir ayuda es un derecho. <button class="retry-button" onclick="document.getElementById(\'feedback2\').innerHTML = \'\'; document.getElementById(\'feedback2\').classList.remove(\'show\');">Intentar de nuevo</button>';
+            }
+        }
+
+        // JUEGO DE CLASIFICACIÓN
+        function classifyItem(element, type) {
+            const text = element.textContent.trim();
+            const targetList = type === 'derecho' ? 'derechos-list' : 'obligaciones-list';
+            
+            const newItem = document.createElement('div');
+            newItem.textContent = '✓ ' + text;
+            newItem.style.cssText = 'background: white; padding: 10px; margin: 5px; border-radius: 5px; border-left: 4px solid ' + (type === 'derecho' ? '#db6015' : '#f7be00') + ';';
+            
+            document.getElementById(targetList).appendChild(newItem);
+            element.remove();
+            
+            classifiedItems[type].push(text);
+            checkGameCompletion();
+        }
+
+        function checkGameCompletion() {
+            if (classifiedItems.derecho.length === 3 && classifiedItems.obligacion.length === 2) {
+                const feedback = document.getElementById('feedback-game');
+                feedback.className = 'feedback show correct';
+                feedback.innerHTML = '🎉 ¡Excelente! Clasificaste correctamente todos los elementos.';
+            }
+        }
+
+        function resetGame() {
+            classifiedItems = { derecho: [], obligacion: [] };
+            document.getElementById('derechos-list').innerHTML = '';
+            document.getElementById('obligaciones-list').innerHTML = '';
+            document.getElementById('feedback-game').innerHTML = '';
+            document.getElementById('feedback-game').classList.remove('show');
+            
+            // Recrear elementos
+            const container = document.querySelector('.draggable-item').parentElement;
+            const items = [
+                { text: 'Tener tiempo para descansar', type: 'derecho' },
+                { text: 'Ser puntual en clases virtuales', type: 'obligacion' },
+                { text: 'Acceso a internet de calidad', type: 'derecho' },
+                { text: 'No compartir la contraseña de clase', type: 'obligacion' },
+                { text: 'Recibir ayuda del profesor', type: 'derecho' }
+            ];
+            
+            container.innerHTML = '<p style="margin-bottom: 10px;"><strong>Elementos para clasificar:</strong></p>';
+            items.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'draggable-item';
+                div.textContent = item.text;
+                div.onclick = function() { classifyItem(this, item.type); };
+                container.appendChild(div);
+            });
+        }
+
+        // APLICACIÓN PRÁCTICA
+        function checkPractical(answer) {
+            const feedback = document.getElementById('feedback-practical');
+            if (answer === 'b') {
+                feedback.className = 'feedback show correct';
+                feedback.innerHTML = '✅ ¡Muy bien! La respuesta correcta es hacer PAUSAS ACTIVAS. Esto respeta tu derecho a descansar y mantiene el derecho de todos a recibir educación de calidad. Es el mejor EQUILIBRIO.';
+            } else {
+                feedback.className = 'feedback show incorrect';
+                feedback.innerHTML = '❌ No es correcto. Los extremos no funcionan. Debemos buscar un EQUILIBRIO donde todos disfruten de sus derechos y obligaciones. Las pausas activas son la solución. <button class="retry-button" onclick="document.getElementById(\'feedback-practical\').innerHTML = \'\'; document.getElementById(\'feedback-practical\').classList.remove(\'show\');">Intentar de nuevo</button>';
+            }
+        }
+
+        // INICIALIZAR
+        showSlide(0);
+    </script>
+</body>
+</html>
